@@ -134,7 +134,8 @@ public class RobotContainer {
 
 
   public Command shootCommand() {
-    return Commands.run(() -> rightTriggerCopy(), m_shooter);
+    return Commands.run(() -> rightTriggerCopy(), m_shooter)
+      .withTimeout(0.5);
   }
 
 
@@ -158,5 +159,7 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     return new PathPlannerAuto("Auto1"); // Translation
     // return new PathPlannerAuto("Auto2"); // Turning
+    // return new PathPlannerAuto("Carnival");
+    // return new PathPlannerAuto("Corner");
   }
 }

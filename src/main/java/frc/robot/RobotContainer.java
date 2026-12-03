@@ -96,9 +96,14 @@ public class RobotContainer {
 
     // Starts Handoff when left trigger is pressed
     m_driverController.leftTrigger().whileTrue(new RunCommand(() -> {
-      m_shooter.setSetpoint(8.5);
-      m_intake.intake();
-      m_shooter.feedIn();
+      if (!m_shooter.isRingDetected()) {
+        m_shooter.setSetpoint(8.5);
+        m_intake.intake();
+        m_shooter.feedIn();
+      } else if (m_shooter.isRingDetected()) {
+        m_shooter.stopShooter();
+        m_intake.stopIntake();
+      }
     }, m_shooter, m_intake));
 
     // Intake Controls
@@ -107,7 +112,6 @@ public class RobotContainer {
     
     //Shooter Controls
     m_driverController.rightTrigger().whileTrue(new RunCommand(() -> {
-      m_shooter.feedIn();
       m_shooter.launch();
     }, m_shooter));
     m_driverController.rightBumper().whileTrue(new RunCommand(() -> m_shooter.reverseLaunch(), m_shooter));

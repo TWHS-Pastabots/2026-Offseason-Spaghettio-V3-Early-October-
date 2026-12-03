@@ -39,7 +39,7 @@ public class Shooter extends SubsystemBase{
 
     public boolean isRingDetected() 
     {
-        return shooterBreakBeam.get(); 
+        return !shooterBreakBeam.get(); 
     }
 
     public void launch()

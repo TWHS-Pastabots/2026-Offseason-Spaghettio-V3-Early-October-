@@ -111,9 +111,7 @@ public class RobotContainer {
     m_driverController.a().onTrue(new RunCommand(() -> m_intake.stopIntake(), m_intake));
     
     //Shooter Controls
-    m_driverController.rightTrigger().whileTrue(new RunCommand(() -> {
-      m_shooter.launch();
-    }, m_shooter));
+    m_driverController.rightTrigger().whileTrue(new RunCommand(() -> m_shooter.launch(), m_shooter));
     m_driverController.rightBumper().whileTrue(new RunCommand(() -> m_shooter.reverseLaunch(), m_shooter));
     m_driverController.povUp().whileTrue(new RunCommand(() -> m_shooter.feedIn(), m_shooter));
     m_driverController.povDown().whileTrue(new RunCommand(() -> m_shooter.feedOut(), m_shooter));

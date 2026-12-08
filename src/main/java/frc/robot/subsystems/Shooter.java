@@ -7,14 +7,13 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.encoder.SplineEncoder;
 
+import edu.wpi.first.math.controller.ArmFeedforward;
+import edu.wpi.first.wpilibj.DigitalInput;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import edu.wpi.first.math.controller.ArmFeedforward;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Configs;
 import frc.robot.Constants.Ports;
 
@@ -25,8 +24,10 @@ public class Shooter extends SubsystemBase{
     private SparkMax shooterPivotMotor = new SparkMax(Ports.shooterPivot, MotorType.kBrushless);
     
     private ArmFeedforward feedforward = new ArmFeedforward(0,.15,0);
-
     private SparkClosedLoopController controller = shooterPivotMotor.getClosedLoopController();
+
+    private DigitalInput shooterBreakBeam = new DigitalInput(2);
+
 
     public Shooter()
     {
@@ -34,6 +35,11 @@ public class Shooter extends SubsystemBase{
         shooterFollowerMotor.configure(Configs.EasySwerveModule.shooterFollowerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         shooterFeederMotor.configure(Configs.EasySwerveModule.shooterFeederConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);        
         shooterPivotMotor.configure(Configs.EasySwerveModule.shooterPivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    }
+
+    public boolean isRingDetected() 
+    {
+        return !shooterBreakBeam.get(); 
     }
 
     public void launch()
@@ -94,6 +100,8 @@ public class Shooter extends SubsystemBase{
 		controller.setSetpoint(setpoint, ControlType.kPosition, ClosedLoopSlot.kSlot0, feedforward.calculate(Math.toRadians(shooterPivotMotor.getEncoder().getPosition()/2), 0));
 
 		SmartDashboard.putNumber("Pivot Position", shooterPivotMotor.getEncoder().getPosition());
+
+        SmartDashboard.putBoolean("Shooter Break Beam Tripped", isRingDetected());
     }
 
 

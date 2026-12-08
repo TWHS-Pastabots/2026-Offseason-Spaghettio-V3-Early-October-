@@ -17,11 +17,11 @@
     {
       "anchor": {
         "x": 1.5762,
-        "y": 5.0
+        "y": 4.563
       },
       "prevControl": {
         "x": 1.5762,
-        "y": 4.75
+        "y": 4.313
       },
       "nextControl": null,
       "isLocked": false,

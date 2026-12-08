@@ -44,13 +44,18 @@ public class RobotContainer {
   private final Shooter m_shooter = new Shooter();
   private final double demoSpeed = 0.3;
 
+
+
   // The driver's and Operator's controllers
   CommandXboxController m_driverController = new CommandXboxController(OIConstants.kDriverControllerPort);
   XboxController driverController = new XboxController(OIConstants.kDriverControllerPort);
 
+
+
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
+
   public RobotContainer() {
     // Configure the button bindings
     configureButtonBindings();
@@ -71,6 +76,8 @@ public class RobotContainer {
     m_shooter.setDefaultCommand(new RunCommand(()-> m_shooter.setShooter(0), m_shooter));
   }
 
+
+
   /**
    * Use this method to define your button->command mappings. Buttons can be
    * created by
@@ -80,12 +87,12 @@ public class RobotContainer {
    * passing it to a
    * {@link JoystickButton}.
    */
-  private void configureButtonBindings() {
 
+  private void configureButtonBindings() {
     // Starts Handoff when left trigger is pressed
     m_driverController.leftTrigger().whileTrue(new RunCommand(() -> {
       if (!m_shooter.isRingDetected()) {
-        m_shooter.setSetpoint(8.5);
+        m_shooter.setSetpoint(8.5); // -1.5     7.25
         m_intake.intake();
         m_shooter.feedIn();
       } else if (m_shooter.isRingDetected()) {
@@ -93,23 +100,26 @@ public class RobotContainer {
         m_intake.stopIntake();
       }
     }, m_shooter, m_intake));
-    
-    
+
+    //Intake Controls
+    m_driverController.leftBumper().whileTrue(new RunCommand(() -> m_intake.reverseIntake(), m_intake));
+
     //Shooter Controls
-    m_driverController.rightTrigger().whileTrue(new RunCommand(() -> m_shooter.launch(), m_shooter));
+    m_driverController.rightTrigger().whileTrue(new RunCommand(() -> {
+      m_shooter.launch();
+      m_shooter.setSetpoint(5);
+    }, m_shooter));
+    m_driverController.rightBumper().whileTrue(new RunCommand(() -> m_shooter.reverseLaunch(), m_shooter));    
     m_driverController.povUp().whileTrue(new RunCommand(() -> m_shooter.feedIn(), m_shooter));
     m_driverController.povDown().whileTrue(new RunCommand(() -> m_shooter.feedOut(), m_shooter));
-
-    /* 
+    m_driverController.y().onTrue(m_shooter.flip());    
+    
+    //Reset Drivetrain
     m_driverController.x().onTrue(new RunCommand(()->m_robotDrive.setX()));
     m_driverController.start().onTrue(new RunCommand(()-> m_robotDrive.zeroHeading()));
-    m_driverController.rightBumper().whileTrue(new RunCommand(() -> m_shooter.reverseLaunch(), m_shooter));
-    m_driverController.b().onTrue(new RunCommand(() -> m_shooter.stopShooter(), m_shooter));
-    m_driverController.y().onTrue(m_shooter.flip());
-    m_driverController.leftBumper().whileTrue(new RunCommand(() -> m_intake.reverseIntake(), m_intake));
-    m_driverController.a().onTrue(new RunCommand(() -> m_intake.stopIntake(), m_intake));
-    */
   }
+
+
 
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.

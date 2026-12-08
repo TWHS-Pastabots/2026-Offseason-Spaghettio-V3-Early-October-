@@ -52,8 +52,8 @@ public class Shooter extends SubsystemBase{
 
     public void reverseLaunch()
     {
-        shooterTopMotor.set(0.5);
-        shooterFollowerMotor.set(-0.5);
+        shooterTopMotor.set(1);
+        shooterFollowerMotor.set(-1);
     }
 
     public void feedIn()

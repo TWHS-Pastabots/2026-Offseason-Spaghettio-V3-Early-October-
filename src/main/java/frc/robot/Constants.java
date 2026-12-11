@@ -4,8 +4,12 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
+import edu.wpi.first.math.numbers.N1;
+import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.math.util.Units;
 
@@ -31,6 +35,16 @@ public final class Constants {
     public static final int shooterTop = 12;
     public static final int shooterFollower = 13;
   }
+
+  public static final boolean disableHAL = false;
+
+  public static final class LimelightConstants {
+		public static final String kCamera = "limelight";
+	
+		public static final Matrix<N3, N1> m_stateStdDevs = VecBuilder.fill(0.15, 0.15, 0.00001);
+		public static final Matrix<N3, N1> m_visionStdDevs = VecBuilder.fill(.7, .7, 999999);
+	}
+
 
   public static final class DriveConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of

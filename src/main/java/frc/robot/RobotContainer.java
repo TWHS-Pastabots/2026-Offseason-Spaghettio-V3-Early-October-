@@ -15,7 +15,6 @@ import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.trajectory.Trajectory;
 import edu.wpi.first.math.trajectory.TrajectoryConfig;
 import edu.wpi.first.math.trajectory.TrajectoryGenerator;
-import edu.wpi.first.wpilibj.PS4Controller.Button;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -26,6 +25,7 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.limelight.LimelightHelpers;
 import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Shooter;
@@ -57,6 +57,9 @@ public class RobotContainer {
    */
 
   public RobotContainer() {
+    //Set Limelight
+    LimelightHelpers.setCameraPose_RobotSpace("limelight", -0.22, -0.23, 0.18, 0, 10, 180);
+
     // Configure the button bindings
     configureButtonBindings();
 
@@ -116,7 +119,9 @@ public class RobotContainer {
     
     //Reset Drivetrain
     m_driverController.x().onTrue(new RunCommand(()->m_robotDrive.setX()));
-    m_driverController.start().onTrue(new RunCommand(()-> m_robotDrive.zeroHeading()));
+    m_driverController.start().onTrue(new RunCommand(()-> m_robotDrive.zeroDriverHeading()));
+    
+    m_driverController.a().onTrue(new InstantCommand(()->m_robotDrive.setAligning(true))).onFalse(new InstantCommand(()->m_robotDrive.setAligning(false)));
   }
 
 

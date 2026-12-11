@@ -4,8 +4,12 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
+import edu.wpi.first.math.numbers.N1;
+import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.math.util.Units;
 
@@ -23,7 +27,10 @@ import edu.wpi.first.math.util.Units;
  */
 public final class Constants {
 
-  public static final class Ports {
+  public static boolean disableHAL = false;
+
+  public static final class Ports 
+  {
     public static final int intake = 10;
     
     public static final int shooterPivot = 9;
@@ -82,6 +89,14 @@ public final class Constants {
 
     public static final boolean kGyroReversed = false;
   }
+
+  public static final class LimelightConstants {
+      public static final String kCamera = "limelight";
+
+      public static final Matrix<N3, N1> m_stateStdDevs = VecBuilder.fill(0.15, 0.15, 0.00001); // TODO
+      public static final Matrix<N3, N1> m_visionStdDevs = VecBuilder.fill(.7, .7, 999999); // TODO
+    }
+
 
   public static final class ModuleConstants {
     // The EasySwerve module can only be configured with one pinion gears: 12T.
